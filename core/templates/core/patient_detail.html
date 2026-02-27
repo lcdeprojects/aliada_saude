@@ -18,7 +18,7 @@
                     <p><strong>Alérgico:</strong> {{ patient.alergical|yesno:"Sim,Não" }}</p>
                 </div>
                 <div class="record-section">
-                    <h3>Registros Médicos</h3>
+                    <h3>Consultas Médicas</h3>
                     {% if medical_records %}
                         <ul>
                             {% for record in medical_records %}
@@ -31,7 +31,7 @@
                         <p>Nenhum registro médico encontrado.</p>
                     {% endif %}
                     <div class="record-actions">
-                        <button type="button" size="small" class="register-link" onclick="window.location.href='{% url 'medical_record_create' patient_pk=patient.pk %}'">Adicionar Registro Médico</button>
+                        <button type="button" size="small" class="register-link" onclick="window.location.href='{% url 'medical_record_create' patient_pk=patient.pk %}'">Adicionar Consulta Médica</button>
                         <button type="button" size="small" class="history-link" onclick="window.location.href='{% url 'patient_history' pk=patient.pk %}'">Ver Histórico Completo</button>
                     </div>
                 </div>

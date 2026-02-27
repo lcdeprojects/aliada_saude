@@ -1,10 +1,10 @@
 {% extends "core/base.html" %}
 
-{% block title %}Detalhes do Registro Médico - Sistema Aliada{% endblock %}
+{% block title %}Detalhes da Consulta - Sistema Aliada{% endblock %}
 
 {% block content %}
     <div class="record-container">
-        <h1>Detalhes do Registro Médico</h1>
+        <h1>Detalhes da Consulta</h1>
         <div class="record-card">
             <div class="record-header">
                 <h2>{{ record.patient.name }} - {{ record.date | date:"d/m/Y" }} --- Atendido por {{record.created_by.first_name }} {{ record.created_by.last_name }}</h2>
@@ -43,8 +43,8 @@
                 {% endif %}
             </div>
             <div class="record-actions">
-                <button type="button" size="small" class="edit-link" onclick="window.location.href='{% url 'medical_record_update' pk=record.pk %}'">Editar Registro</button>
-                <button type="button" size="small" class="delete-link" onclick="window.location.href='{% url 'medical_record_delete' pk=record.pk %}'">Excluir Registro</button>
+                <button type="button" size="small" class="edit-link" onclick="window.location.href='{% url 'medical_record_update' pk=record.pk %}'">Editar Consulta</button>
+                <button type="button" size="small" class="delete-link" onclick="window.location.href='{% url 'medical_record_delete' pk=record.pk %}'">Excluir Consulta</button>
                 <button type="button" size="small" class="back-link" onclick="window.location.href='{% url 'patient_detail' pk=record.patient.pk %}'">Voltar ao Paciente</button>
             </div>
         </div>

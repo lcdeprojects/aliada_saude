@@ -12,22 +12,16 @@
             <p>Bem-vindo de volta ao seu painel. Gerencie registros de pacientes com facilidade.</p>
             <div class="action-cards">
                 <div class="card">
-                    <h3>Registros Médicos</h3>
-                    <p>Visualize, crie e atualize registros de pacientes.</p>
+                    <h3>Consultas Médicas</h3>
+                    <p>Visualize, crie e atualize registros de consultas médicas.</p>
                     <a href="{% url 'record_list' %}" class="card-link">Ir para Registros</a>
                 </div>
                 <div class="card">
-                    <h3>Adicionar Novo Registro</h3>
+                    <h3>Adicionar Novo Paciente</h3>
                     <p>Crie um novo registro médico para um paciente.</p>
                     <a href="{% url 'record_create' %}" class="card-link">Criar Registro</a>
                 </div>
-                <div class="card">
-                    <h3>Pesquisar Registros</h3>
-                    <p>Encontre registros de pacientes rapidamente.</p>
-                    <a href="{% url 'record_list' %}?q=" class="card-link">Pesquisar</a>
-                </div>
             </div>
-            <a href="{% url 'logout' %}" class="logout-link">Sair</a>
         </section>
     {% else %}
         <section class="login-section">
