@@ -5,18 +5,18 @@ from django.utils import timezone
 # Create your models here.
 
 class PatientRecord(models.Model):
-    name = models.CharField(max_length=100)
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
     age = models.IntegerField(blank=True, null=True, help_text="Age in years")
     weight = models.DecimalField(max_digits=5, decimal_places=2, blank=True, null=True, help_text="Weight in kg")
     height = models.DecimalField(max_digits=5, decimal_places=2, blank=True, null=True, help_text="Height in cm")
-    alergical = models.BooleanField(default=False, help_text="Has allergies?")
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='created_patients')
     created_at = models.DateTimeField(default=timezone.now)
     updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='updated_patients')
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"Patient: {self.name}"
+        return f"Patient: {self.first_name} {self.last_name}"
 
 
 class MedicalRecord(models.Model):
@@ -34,5 +34,5 @@ class MedicalRecord(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"Record for {self.patient.name} on {self.date}"
+        return f"Record for {self.patient.first_name} {self.patient.last_name} on {self.date}"
 

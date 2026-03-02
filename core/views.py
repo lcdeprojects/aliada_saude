@@ -49,11 +49,11 @@ def logout_view(request):
 @login_required
 def record_list(request):
     query = request.GET.get('q', '')
-    sort_by = request.GET.get('sort', 'name')  # Default sort by name
+    sort_by = request.GET.get('sort', 'first_name')  # Default sort by first_name
     records = PatientRecord.objects.all()
     if query:
         records = records.filter(
-            models.Q(name__icontains=query)
+            models.Q(first_name__icontains=query) | models.Q(last_name__icontains=query)
         )
     records = records.order_by(sort_by)
     paginator = Paginator(records, 10)  # Show 10 records per page

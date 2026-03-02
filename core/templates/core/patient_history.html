@@ -1,6 +1,6 @@
 {% extends "core/base.html" %}
 
-{% block title %}Histórico do Paciente - {{ patient.name }} - Sistema Aliada{% endblock %}
+{% block title %}Histórico do Paciente - {{ patient.first_name }} {{ patient.last_name }} - Sistema Aliada{% endblock %}
 
 {% block content %}
     <div class="record-container">
@@ -8,11 +8,10 @@
         <div class="record-card">
             <div class="record-header">
                 <h2>Informações do Paciente</h2>
-                <p><strong>Nome:</strong> {{ patient.name }}</p>
+                <p><strong>Nome:</strong> {{ patient.first_name.upper }} {{ patient.last_name.upper }}</p>
                 <p><strong>Idade:</strong> {{ patient.age|default:"N/A" }} anos</p>
                 <p><strong>Peso:</strong> {{ patient.weight|default:"N/A" }} kg</p>
                 <p><strong>Altura:</strong> {{ patient.height|default:"N/A" }} cm</p>
-                <p><strong>Alérgico:</strong> {{ patient.alergical|yesno:"Sim,Não" }}</p>
             </div>
             <div class="record-body">
                 <h3>Consultas Médicas</h3>

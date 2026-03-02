@@ -6,12 +6,13 @@ from .models import PatientRecord, MedicalRecord
 class PatientRecordForm(forms.ModelForm):
     class Meta:
         model = PatientRecord
-        fields = ['name', 'age', 'weight', 'height', 'alergical']
+        fields = ['first_name', 'last_name', 'age', 'weight', 'height']
         widgets = {
-            'weight': forms.NumberInput(attrs={'step': '0.1'}),
-            'height': forms.NumberInput(attrs={'step': '0.1'}),
-            'age': forms.NumberInput(attrs={'min': '0'}),
-            'alergical': forms.Select(choices=[(True, 'Sim'), (False, 'Não')]),
+            'first_name': forms.TextInput(attrs={'placeholder': 'Primeiro Nome', 'required': True}),
+            'last_name': forms.TextInput(attrs={'placeholder': 'Sobrenome', 'required': True}),
+            'age': forms.NumberInput(attrs={'min': '0', 'required': True}),
+            'weight': forms.NumberInput(attrs={'step': '0.1', 'required': True}),
+            'height': forms.NumberInput(attrs={'step': '0.1', 'required': True}),
         }
 
 class MedicalRecordForm(forms.ModelForm):

@@ -7,7 +7,7 @@
         <h1>Detalhes do Paciente</h1>
         <div class="record-card">
             <div class="record-header">
-                <h2>{{ patient.name }}</h2>
+                <h2>{{ patient.first_name.upper }} {{ patient.last_name.upper }}</h2>
             </div>
             <div class="record-body">
                 <div class="record-section">
@@ -15,7 +15,6 @@
                     <p><strong>Idade:</strong> {{ patient.age|default:"N/A" }} anos</p>
                     <p><strong>Peso:</strong> {{ patient.weight|default:"N/A" }} kg</p>
                     <p><strong>Altura:</strong> {{ patient.height|default:"N/A" }} cm</p>
-                    <p><strong>Alérgico:</strong> {{ patient.alergical|yesno:"Sim,Não" }}</p>
                 </div>
                 <div class="record-section">
                     <h3>Consultas Médicas</h3>

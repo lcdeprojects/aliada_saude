@@ -22,7 +22,7 @@
         {% for record in page_obj %}
             <div class="record-card">
                 <div class="card-header">
-                    <h3><a href="{% url 'patient_detail' pk=record.pk %}">{{ record.name }}</a></h3>
+                    <h3><a href="{% url 'patient_detail' pk=record.pk %}">{{ record.first_name }} {{ record.last_name }}</a></h3>
                 </div>
                 <div class="card-body">
                     <div class="info-item">
@@ -36,10 +36,6 @@
                     <div class="info-item">
                         <i class="material-icons">height</i>
                         <span><strong>Altura:</strong> {{ record.height|default:"N/A" }} cm</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="material-icons">warning</i>
-                        <span><strong>Alérgico:</strong> {{ record.alergical|yesno:"Sim,Não" }}</span>
                     </div>
                 </div>
                 <div class="card-actions link-colors">
